@@ -1,0 +1,10 @@
+/* Identidade de cada modo, sem alterar a biblioteca. */
+body.mc-mode-ps2 .brand .mc-logo-ps4,body.mc-mode-xboxone .brand .mc-logo-ps4,body.mc-mode-series-s .brand .mc-logo-ps4{display:none!important}
+body.mc-mode-ps2 .brand .mc-logo-ps2,body.mc-mode-xboxone .brand .mc-logo-xboxone,body.mc-mode-series-s .brand .mc-logo-series{display:block;height:25px;filter:brightness(0) invert(1)}
+/* Uma fileira rolável mantém todos os seis modos disponíveis em telas estreitas. */
+.mc-mode-switch{max-width:min(58vw,650px);min-width:0;flex:0 1 auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#a6c3d888 transparent;white-space:nowrap}
+.mc-mode-switch::-webkit-scrollbar{height:3px}.mc-mode-switch::-webkit-scrollbar-thumb{background:#a6c3d888;border-radius:3px}
+.mc-mode-tab{flex:none}
+.top-right{min-width:0}
+@media(max-width:700px){.mc-mode-switch{max-width:48vw}.top-right .profile{font-size:0;gap:0}.top-right .profile .avatar{font-size:11px}.clock{font-size:14px!important}.brand .mc-logo{max-width:70px!important;height:18px!important}body.mc-mode-ps2 .brand .mc-logo-ps2,body.mc-mode-xboxone .brand .mc-logo-xboxone,body.mc-mode-series-s .brand .mc-logo-series{height:18px}}
+@media(max-width:400px){.clock{display:none}.mc-mode-switch{max-width:60vw}}
