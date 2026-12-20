@@ -1,0 +1,35 @@
+/* PS4 mantém os estilos originais; PS5 muda somente a aparência. */
+.mc-mode-switch { display:flex; align-items:center; flex:none; gap:4px; }
+.mc-mode-tab { border:0; border-radius:18px; background:transparent; color:#d5e9ff; font:600 13px/1 'Segoe UI',Arial,sans-serif; padding:8px 11px; cursor:pointer; }
+.mc-mode-tab[aria-pressed="true"] { background:#f3f7ff; color:#143253; }
+.mc-mode-tab:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+body.mc-mode-ps5 { background:radial-gradient(ellipse at 75% 8%,#3e5376 0%,transparent 45%),linear-gradient(145deg,#101826,#243149 60%,#111b2c 100%); color:#f7f8fb; }
+body.mc-mode-ps5::after { background:linear-gradient(180deg,rgba(4,10,20,.12),transparent 40%,rgba(0,0,0,.28)); }
+body.mc-mode-ps5 .waves { display:none; }
+body.mc-mode-ps5 .brand-mark { color:#eff4ff; }
+body.mc-mode-ps5 .mc-mode-tab { color:#d2d9e6; }
+body.mc-mode-ps5 .mc-mode-tab[aria-pressed="true"] { color:#172238; background:#f6f7fa; }
+body.mc-mode-ps5 .system-row { color:#edf1fa; }
+body.mc-mode-ps5 .lead h1 { color:#fff; text-shadow:0 2px 15px rgba(0,0,0,.4); }
+body.mc-mode-ps5 .eyebrow { color:#c7d1e0; }
+body.mc-mode-ps5 .rail { gap:14px; }
+body.mc-mode-ps5 .tile { flex-basis:clamp(116px,12vw,174px); width:clamp(116px,12vw,174px); }
+body.mc-mode-ps5 .cover { border-radius:14px; background:#263f62; }
+body.mc-mode-ps5 .tile.selected .cover, body.mc-mode-ps5 .tile:focus-visible .cover { border-color:#fff; box-shadow:0 0 0 2px #768da9, 0 8px 26px rgba(0,0,0,.4); }
+body.mc-mode-ps5 .tile-title { color:#dbe3ef; }
+body.mc-mode-ps5 .tile.selected .tile-title { color:white; }
+body.mc-mode-ps5 .details, body.mc-mode-ps5 .details h2 { color:#fff; }
+body.mc-mode-ps5 .details p, body.mc-mode-ps5 .hint { color:#c7d1df; }
+body.mc-mode-ps5 .action.primary { color:#182334; background:#f2f5fa; }
+@media (max-width:600px) {
+  .top { gap:8px; }
+  .top-right { gap:6px; }
+  .mc-mode-switch { gap:0; }
+  .mc-mode-tab { padding:7px 8px; font-size:12px; }
+  body.mc-mode-ps5 .tile { flex-basis:125px; width:125px; }
+}
+@media (max-width:370px) {
+  .top { padding-left:4%; padding-right:4%; }
+  .brand span:not(.brand-mark) { display:none; }
+  .clock small { display:none; }
+}
