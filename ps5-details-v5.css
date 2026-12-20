@@ -1,0 +1,43 @@
+/* Tela de detalhes PS5: arte real da biblioteca, sem vidro ou dados de conta. */
+.mc-ps5-details[hidden], .mc-ps5-details-trigger[hidden] { display:none !important; }
+.mc-ps5-details-trigger { cursor:pointer; }
+.mc-ps5-details {
+  position:fixed; inset:0; z-index:999; overflow:auto; color:#f7f8fb;
+  background:#10151e; font-family:"Segoe UI",Arial,sans-serif;
+}
+.mc-ps5-details__backdrop { position:fixed; inset:0; z-index:0; pointer-events:none; background-color:#10151e;
+  background-image:linear-gradient(90deg,rgba(7,10,16,.82),rgba(7,10,16,.26)),linear-gradient(0deg,rgba(7,10,16,.92),transparent 72%),radial-gradient(ellipse at 70% 25%,#354154,#111823 70%);
+  background-position:center; background-size:cover; background-repeat:no-repeat; }
+.mc-ps5-details__content { position:relative; z-index:1; display:flex; min-height:100%; flex-direction:column; padding:clamp(18px,3vw,42px) clamp(20px,5vw,76px) 28px; }
+.mc-ps5-details__header { display:flex; align-items:center; justify-content:space-between; gap:16px; color:#e3e7ee; font-size:12px; font-weight:650; letter-spacing:.14em; }
+.mc-ps5-details__header span span { padding:0 7px; opacity:.55; }
+.mc-ps5-details__close,.mc-ps5-details__back-button,.mc-ps5-details__play { min-height:44px; padding:10px 23px; border:1px solid rgba(255,255,255,.8); border-radius:24px; color:#20242c; background:#f4f5f8; font:600 14px "Segoe UI",Arial,sans-serif; cursor:pointer; }
+.mc-ps5-details__close:hover,.mc-ps5-details__play:hover { background:#fff; }
+.mc-ps5-details__hero { display:flex; flex:1 0 auto; min-height:min(55vh,520px); flex-direction:column; justify-content:center; align-items:flex-start; padding:clamp(48px,10vh,112px) 0 36px; }
+.mc-ps5-details__eyebrow { margin:0 0 12px; color:#d5dbe5; font-size:12px; font-weight:600; letter-spacing:.16em; }
+.mc-ps5-details__hero h1 { max-width:900px; margin:0; color:#fff; font-size:clamp(38px,7vw,88px); font-weight:300; line-height:1.02; letter-spacing:-.035em; overflow-wrap:anywhere; text-shadow:0 2px 20px rgba(0,0,0,.28); }
+.mc-ps5-details__actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.mc-ps5-details__back-button { color:#fff; background:rgba(15,19,27,.72); }
+.mc-ps5-details__back-button:hover { background:#202734; }
+.mc-ps5-details__about { max-width:760px; padding:22px 0 0; border-top:1px solid rgba(255,255,255,.28); }
+.mc-ps5-details__about h2 { margin:0 0 12px; color:#fff; font-size:21px; font-weight:600; }
+.mc-ps5-details__note { margin:0; color:#eef0f4; font-size:15px; line-height:1.55; }
+.mc-ps5-details__honesty { margin:12px 0 0; color:#c5cbd5; font-size:12px; line-height:1.5; }
+.mc-ps5-details button:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+@media (max-width:600px) {
+  .mc-ps5-details__content { padding:16px 20px 22px; }
+  .mc-ps5-details__header { font-size:10px; }
+  .mc-ps5-details__close { min-height:40px; padding:8px 16px; }
+  .mc-ps5-details__hero { min-height:48vh; padding-top:48px; }
+  .mc-ps5-details__hero h1 { font-size:clamp(36px,12vw,58px); }
+  .mc-ps5-details__actions { width:100%; gap:9px; margin-top:22px; }
+  .mc-ps5-details__play,.mc-ps5-details__back-button { min-height:44px; padding:9px 17px; font-size:13px; }
+  .mc-ps5-details__about h2 { font-size:19px; }
+  .mc-ps5-details__note { font-size:14px; }
+}
+
+.mc-ps5-details__cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.mc-ps5-details__about { max-width:none; min-height:150px; padding:20px; border:0; border-radius:12px; background:rgba(28,35,48,.88); }
+.mc-ps5-details__about h2 { font-size:18px; }
+.mc-ps5-details__about p { font-size:14px; line-height:1.5; margin:0 0 8px; color:#e8eaf0; }
+@media (max-width:700px) { .mc-ps5-details__cards { grid-template-columns:1fr; } .mc-ps5-details__about { min-height:0; padding:16px; } }
