@@ -1,0 +1,1 @@
+Interface independente do Xbox Series X.
