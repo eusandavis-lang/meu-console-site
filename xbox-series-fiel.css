@@ -1,0 +1,98 @@
+/* Series X|S: amplo espaço de wallpaper, faixa superior discreta e biblioteca junto à base. */
+body.mc-mode-series-s {
+  color:#f8fbff;
+  background:radial-gradient(ellipse at 72% 40%,#2677a2 0,transparent 34%),radial-gradient(ellipse at 16% 84%,#0b507c 0,transparent 42%),linear-gradient(145deg,#071c31 0%,#0b4265 52%,#082a46 100%);
+}
+body.mc-mode-series-s:after { background:linear-gradient(180deg,#04132338,transparent 54%,#03172980); }
+body.mc-mode-series-s .waves,
+body.mc-mode-series-s .system-row { display:none; }
+body.mc-mode-series-s .app { min-height:100vh; padding:0 0 22px; }
+body.mc-mode-series-s .top { height:68px; padding:0 5%; border-bottom:1px solid #a8e4fa36; background:#03172b35; }
+body.mc-mode-series-s .brand .mc-logo-series { height:25px; filter:brightness(0) invert(1); }
+body.mc-mode-series-s .top-right { color:#f3fbff; }
+body.mc-mode-series-s .avatar { color:#084365; background:linear-gradient(145deg,#f1fcff,#8bd9f3); }
+body.mc-mode-series-s .clock { font-size:18px; }
+body.mc-mode-series-s .clock small { color:#d2edf6; }
+body.mc-mode-series-s .mc-mode-switch { scrollbar-color:#9ddff788 transparent; }
+body.mc-mode-series-s .mc-mode-tab { color:#d5edf7; }
+body.mc-mode-series-s .mc-mode-tab[aria-pressed="true"] { color:#083954; background:#c6eefb; }
+body.mc-mode-series-s .content { min-height:calc(100vh - 68px); display:flex; flex-direction:column; padding:clamp(18px,3vh,34px) 0 0; }
+body.mc-mode-series-s .lead { flex:none; min-height:0; margin:0 6% 0; }
+body.mc-mode-series-s .eyebrow { color:#b6e9f8; font-size:11px; letter-spacing:.16em; }
+body.mc-mode-series-s .lead h1 { margin-top:9px; color:#fff; font-size:clamp(25px,3vw,38px); font-weight:300; text-shadow:0 2px 18px #04172b; }
+body.mc-mode-series-s .rail {
+  flex:none; margin-top:auto; gap:12px; padding:0 5.5% 18px; scroll-padding-inline:5.5%;
+}
+body.mc-mode-series-s .tile { flex-basis:clamp(105px,11vw,155px); width:clamp(105px,11vw,155px); }
+body.mc-mode-series-s .cover { aspect-ratio:1; border:1px solid #d5f4ff6e; border-radius:8px; background:#0a3857; box-shadow:0 8px 24px #00172770; }
+body.mc-mode-series-s .tile img { object-fit:cover; }
+body.mc-mode-series-s .cover-fallback { border-radius:7px; background:linear-gradient(145deg,#147ba6,#084263); }
+body.mc-mode-series-s .tile.selected .cover,
+body.mc-mode-series-s .tile:focus-visible .cover { border-color:#effcff; box-shadow:0 0 0 2px #87d9f3a8,0 9px 27px #00172788; }
+body.mc-mode-series-s .tile-title,
+body.mc-mode-series-s .tile.selected .tile-title { padding:8px 3px 0; color:#e5f7fc; font-size:13px; }
+body.mc-mode-series-s .add-cover { color:#e9faff; background:linear-gradient(145deg,#177da8,#095274); }
+body.mc-mode-series-s .details { max-width:760px; margin:0 5.5%; padding:13px 16px 15px; background:#062744b8; border-left:3px solid #a5e6f8; }
+body.mc-mode-series-s .details h2 { color:#fff; font-size:21px; }
+body.mc-mode-series-s .details p,
+body.mc-mode-series-s .hint { color:#c9e9f4; }
+body.mc-mode-series-s .actions { margin-top:13px; }
+body.mc-mode-series-s .action { border-color:#b5e9f58a; border-radius:3px; background:#073b5aa8; }
+body.mc-mode-series-s .action.primary { color:#073650; background:#e4f8fd; border-color:#e4f8fd; }
+body.mc-mode-series-s .action.subtle { background:#075177a8; }
+body.mc-mode-series-s .action:hover,
+body.mc-mode-series-s .action:focus-visible { color:#073650; background:#fff; }
+body.mc-mode-series-s .hint { padding:14px 5.5% 0; }
+body.mc-mode-series-s .status { color:#b4edff; }
+body.mc-mode-series-s .modal { background:linear-gradient(145deg,#126895,#073251); border-color:#a8e6f8; }
+body.mc-mode-series-s .field input,
+body.mc-mode-series-s .field select { background:#073b5a; }
+
+@media (max-width:760px) {
+  body.mc-mode-xbox360 .app { padding-bottom:18px; }
+  body.mc-mode-xbox360 .top { height:58px; padding-inline:4%; }
+  body.mc-mode-xbox360 .content { padding-top:16px; }
+  body.mc-mode-xbox360 .lead { margin-inline:4%; }
+  body.mc-mode-xbox360 .rail { grid-template-rows:repeat(2,minmax(70px,clamp(72px,13vh,105px))); grid-auto-columns:clamp(104px,27vw,140px); padding-inline:4%; scroll-padding-inline:4%; }
+  body.mc-mode-xbox360 .details { margin-inline:4%; }
+  body.mc-mode-xbox360 .hint { padding-inline:4%; }
+
+  body.mc-mode-xboxone .top { height:58px; padding-inline:4%; }
+  body.mc-mode-xboxone .content { display:flex; flex-direction:column; gap:0; padding:20px 4% 0; }
+  body.mc-mode-xboxone .lead { width:100%; margin:0 0 14px; padding:13px 15px; }
+  body.mc-mode-xboxone .lead h1 { font-size:24px; }
+  body.mc-mode-xboxone .rail { width:100%; grid-template-rows:repeat(2,clamp(88px,17vh,125px)); grid-auto-columns:clamp(110px,31vw,155px); gap:6px; padding:0 3px 18px; }
+  body.mc-mode-xboxone .details { width:100%; margin-top:0; padding:14px 15px; }
+  body.mc-mode-xboxone .hint { padding:14px 0 0; }
+
+  body.mc-mode-series-s .content { min-height:calc(100svh - 58px); padding-top:18px; }
+  body.mc-mode-series-s .top { height:58px; padding-inline:4%; }
+  body.mc-mode-series-s .lead { margin-inline:5%; }
+  body.mc-mode-series-s .rail { gap:10px; padding-inline:4%; scroll-padding-inline:4%; }
+  body.mc-mode-series-s .tile { flex-basis:clamp(92px,23vw,125px); width:clamp(92px,23vw,125px); }
+  body.mc-mode-series-s .details { margin-inline:4%; }
+  body.mc-mode-series-s .hint { padding-inline:4%; }
+}
+@media (max-width:420px) {
+  body.mc-mode-xbox360 .top-right { gap:5px; }
+  body.mc-mode-xbox360 .clock { font-size:14px; }
+  body.mc-mode-xbox360 .clock small { display:none; }
+  body.mc-mode-xbox360 .rail { grid-template-rows:repeat(2,76px); grid-auto-columns:108px; }
+  body.mc-mode-xboxone .rail { grid-template-rows:repeat(2,92px); grid-auto-columns:112px; }
+  body.mc-mode-xboxone .top-right { gap:5px; }
+  body.mc-mode-xboxone .clock { font-size:14px; }
+  body.mc-mode-xboxone .clock small { display:none; }
+  body.mc-mode-series-s .top-right { gap:5px; }
+  body.mc-mode-series-s .clock { font-size:14px; }
+  body.mc-mode-series-s .clock small { display:none; }
+}
+@media (max-height:560px) and (min-width:761px) {
+  body.mc-mode-xboxone .content { padding-top:20px; }
+  body.mc-mode-xboxone .rail { grid-template-rows:repeat(2,90px); }
+  body.mc-mode-series-s .content { min-height:calc(100vh - 52px); }
+  body.mc-mode-series-s .top { height:52px; }
+  body.mc-mode-series-s .rail { margin-top:12vh; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.mc-mode-xbox360 *, body.mc-mode-xboxone *, body.mc-mode-series-s * { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+}
