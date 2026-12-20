@@ -1,0 +1,12 @@
+/* O Spotify é um link independente; não muda os jogos salvos. */
+body.mc-mode-ps2 .waves{display:block}
+body.mc-mode-xbox360 .rail .mc-normal-app-card,body.mc-mode-xboxone .rail .mc-normal-app-card{width:100%;height:100%;min-width:0;overflow:hidden;background:#107c10}
+body.mc-mode-xbox360 .rail .mc-normal-app-cover,body.mc-mode-xboxone .rail .mc-normal-app-cover{height:calc(100% - 28px);aspect-ratio:auto;border:0;border-radius:0}
+body.mc-mode-xbox360 .rail .mc-normal-app-title,body.mc-mode-xboxone .rail .mc-normal-app-title{display:block;height:28px;padding:6px 8px;font-size:12px;background:#107c10}
+body.mc-mode-xbox360 .rail .mc-normal-app-kind,body.mc-mode-xboxone .rail .mc-normal-app-kind{display:none}
+body.mc-mode-ps2 .rail .mc-normal-app-card{flex:0 0 clamp(98px,10.3vw,150px);width:clamp(98px,10.3vw,150px)}
+body.mc-mode-series-s .rail .mc-normal-app-card{flex:0 0 clamp(105px,11vw,155px);width:clamp(105px,11vw,155px)}
+body.mc-mode-ps5 .rail .mc-normal-app-card{flex:0 0 var(--mc-card-size);width:var(--mc-card-size)}
+body.mc-mode-ps5 .rail .mc-normal-app-cover{border-radius:clamp(10px,1vw,18px)}
+body.mc-mode-ps5 .rail .mc-normal-app-title{font-size:12px;padding-top:7px}
+body.mc-mode-ps5 .rail .mc-normal-app-kind{display:none}
