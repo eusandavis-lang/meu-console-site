@@ -1,0 +1,138 @@
+/* Rolagem contínua PS5: home em uma tela; detalhes em fluxo logo abaixo. */
+body.mc-mode-ps5 {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  min-height: 100%;
+  height: auto !important;
+  overscroll-behavior-y: contain;
+}
+body.mc-mode-ps5.mc-ps5-profile-lock { overflow: hidden !important; }
+body.mc-mode-ps5 .app {
+  position: relative !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100svh !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+/* v3 havia fixado a home inteira na viewport, impedindo a página de rolar. */
+body.mc-mode-ps5 .lead {
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  pointer-events: none !important;
+}
+body.mc-mode-ps5 .lead h1 {
+  position: absolute !important;
+}
+body.mc-mode-ps5 .eyebrow {
+  position: absolute !important;
+}
+body.mc-mode-ps5 .rail {
+  position: absolute !important;
+}
+body.mc-mode-ps5 .details {
+  position: absolute !important;
+}
+body.mc-mode-ps5 .hint {
+  position: absolute !important;
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6[hidden] { display: none !important; }
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6 {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: max(100vh, 100svh);
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(30px, 6vw, 84px) clamp(20px, 7vw, 104px);
+  overflow: hidden;
+  color: #f7f8fb;
+  background: #111823;
+  font-family: "Segoe UI", Arial, sans-serif;
+  scroll-margin-top: 0;
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6__art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-color: #111823;
+  background-image:
+    linear-gradient(90deg, rgba(7,10,16,.84), rgba(7,10,16,.35) 62%, rgba(7,10,16,.5)),
+    linear-gradient(0deg, rgba(7,10,16,.94), rgba(7,10,16,.12) 76%),
+    var(--mc-ps5-wallpaper, radial-gradient(ellipse at 72% 24%, #354154, #111823 70%));
+  background-position: center, center, var(--mc-ps5-wallpaper-position, center center);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6__inner {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6__eyebrow {
+  position: static !important;
+  margin: 0 0 16px;
+  color: rgba(235,240,248,.78);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .16em;
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6__eyebrow span { padding-inline: 7px; opacity: .6; }
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6 h1 {
+  max-width: 1000px;
+  margin: 0 0 clamp(34px, 7vh, 76px);
+  color: #fff;
+  font-size: clamp(40px, 8vw, 94px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 22px rgba(0,0,0,.32);
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6__card {
+  min-height: 154px;
+  padding: clamp(17px, 2.2vw, 26px);
+  border: 1px solid rgba(225,233,246,.16);
+  border-radius: 14px;
+  background: rgba(24,31,43,.88);
+  box-shadow: 0 12px 32px rgba(0,0,0,.16);
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6__card h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6__card p {
+  margin: 0 0 8px;
+  color: #e8eaf0;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+body.mc-mode-ps5 .mc-ps5-scroll-details-v6__hint {
+  margin: clamp(24px, 4vh, 42px) 0 0;
+  color: rgba(235,240,248,.72);
+  font-size: 12px;
+}
+body.mc-mode-ps5.mc-ps5-profile-lock .mc-ps5-scroll-details-v6 { visibility: hidden; }
+@media (max-width: 720px) {
+  body.mc-mode-ps5 .mc-ps5-scroll-details-v6 { min-height: 100svh; padding: 38px 18px 28px; }
+  body.mc-mode-ps5 .mc-ps5-scroll-details-v6 h1 { margin-bottom: 32px; font-size: clamp(38px, 11vw, 64px); }
+  body.mc-mode-ps5 .mc-ps5-scroll-details-v6__cards { grid-template-columns: 1fr; gap: 10px; }
+  body.mc-mode-ps5 .mc-ps5-scroll-details-v6__card { min-height: 0; padding: 16px; }
+  body.mc-mode-ps5 .mc-ps5-scroll-details-v6__card h2 { margin-bottom: 8px; font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.mc-mode-ps5 .mc-ps5-scroll-details-v6 { scroll-behavior: auto; }
+}
