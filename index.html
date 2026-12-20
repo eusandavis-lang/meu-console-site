@@ -40,8 +40,66 @@ body.mc-mode-ps5 .details {
 }
 
 </style>
+<style id="mc-xbox360-e-ondas">
+/* Animação leve apenas para o fundo original do PS4. */
+@media (prefers-reduced-motion: no-preference) {
+ body:not(.mc-mode-ps5):not(.mc-mode-xbox360) .waves:before { animation: mc-onda1 12s ease-in-out infinite alternate; }
+ body:not(.mc-mode-ps5):not(.mc-mode-xbox360) .waves:after { animation: mc-onda2 15s ease-in-out infinite alternate; }
+ @keyframes mc-onda1 { from {transform: translate3d(-2%,0,0) rotate(-8deg)} to {transform:translate3d(2%,-22px,0) rotate(-6deg)} }
+ @keyframes mc-onda2 { from {transform: translate3d(2%,0,0) rotate(-5deg)} to {transform:translate3d(-2%,-16px,0) rotate(-7deg)} }
+}
+/* O terceiro modo é só visual: jogos, ordem, perfis e atalhos não mudam. */
+body.mc-mode-xbox360 { color:#323a2e; background:radial-gradient(ellipse at 50% 110%,#a3d044 0%,transparent 52%),linear-gradient(165deg,#f5f7f3 0%,#e0e6d9 58%,#c4d3aa 100%); }
+body.mc-mode-xbox360:after { background:linear-gradient(180deg,#ffffff77,transparent 44%,#6a9b321c); }
+body.mc-mode-xbox360 .waves { display:none; }
+body.mc-mode-xbox360 .top { border-bottom:1px solid #a2b998; background:#f5f7f2bb; }
+body.mc-mode-xbox360 .brand { color:#374331; letter-spacing:.06em; }
+body.mc-mode-xbox360 .brand-mark { background:linear-gradient(#8cd650,#2e8308); border:2px solid #f1f8e8; box-shadow:0 2px 6px #728a68; color:white; }
+body.mc-mode-xbox360 .top-right, body.mc-mode-xbox360 .clock small, body.mc-mode-xbox360 .system-row { color:#46593e; }
+body.mc-mode-xbox360 .avatar { color:white; background:linear-gradient(#8ed545,#3f8d1a); }
+body.mc-mode-xbox360 .mc-mode-tab { color:#4c6243; }
+body.mc-mode-xbox360 .mc-mode-tab[aria-pressed="true"] { color:#fff; background:#54a71b; }
+body.mc-mode-xbox360 .eyebrow { color:#4e7e28; }
+body.mc-mode-xbox360 .lead h1, body.mc-mode-xbox360 .details, body.mc-mode-xbox360 .details h2 { color:#35422f; text-shadow:none; }
+body.mc-mode-xbox360 .rail { gap:14px; }
+body.mc-mode-xbox360 .tile { flex-basis:clamp(140px,15vw,210px); width:clamp(140px,15vw,210px); }
+body.mc-mode-xbox360 .cover { border-radius:4px; border:3px solid #f6faf2; box-shadow:0 4px 12px #496d3d55; }
+body.mc-mode-xbox360 .tile.selected .cover, body.mc-mode-xbox360 .tile:focus-visible .cover { border-color:#6ecb24; box-shadow:0 0 0 3px white,0 5px 20px #54823288; }
+body.mc-mode-xbox360 .tile-title, body.mc-mode-xbox360 .tile.selected .tile-title { color:#344530; }
+body.mc-mode-xbox360 .add-cover { background:linear-gradient(145deg,#83ce35,#4b9e1c); color:white; }
+body.mc-mode-xbox360 .details p, body.mc-mode-xbox360 .hint { color:#536a4b; }
+body.mc-mode-xbox360 .action.primary { background:#61b42c; color:white; border-color:#579f28; }
+body.mc-mode-xbox360 .action.subtle { background:#f7faf4; color:#35482e; border-color:#8ca584; }
+@media(max-width:600px){ .mc-mode-tab{padding:7px 6px;font-size:11px} .top-right{gap:4px} body.mc-mode-xbox360 .tile{flex-basis:140px;width:140px} }
+@media(max-width:420px){ .brand span:not(.brand-mark){display:none} .clock small{display:none} }
+</style>
 </head><body><div class="waves"></div><main class="app"><header class="top"><div class="brand"><span class="brand-mark">◈</span><span>Meu Console</span></div><div class="top-right"><span class="profile"><span class="avatar">S</span> Jogador</span><span class="clock" id="clock"></span></div></header><div class="system-row" aria-hidden="true"><span>♬</span><span>♧</span><span>✉</span><span>⚙</span><span>⏻</span></div><section class="content" aria-label="Biblioteca de jogos"><div class="lead"><div class="eyebrow">Sua biblioteca</div><h1 id="heroTitle">Escolha seu jogo</h1></div><div class="rail" id="games" aria-label="Jogos"></div><div class="details" id="details"><h2 id="gameTitle"></h2><p id="gameInfo"></p><div class="actions"><a class="action primary" id="play" href="#">▶ &nbsp; Iniciar</a><button class="action subtle" id="remove" type="button">Remover</button></div></div><p class="hint">Escolha um jogo e selecione Iniciar. <span id="controllerState" class="status"></span></p></section></main>
 <div class="modal-back" id="modalBack"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="app-top"><button class="app-back action subtle" id="cancel" type="button" aria-label="Voltar à biblioteca">‹ Voltar</button><span class="app-top-title">MEU CONSOLE</span></div><div class="app-layout"><div class="app-intro"><div class="app-large-icon" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M18 30h64v52H18z M33 30v-6c0-8 7-14 17-14s17 6 17 14v6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 43v25M37.5 55.5h25" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></div><div><p class="app-kicker">BIBLIOTECA</p><h2 id="modalTitle">Adicionar apps</h2><p>Coloque seus jogos na biblioteca do console.</p></div></div><div class="app-content"><h3>Adicionar à biblioteca</h3><p>Crie um atalho de um jogo da Steam ou do Xbox para PC. O site não instala jogos.</p><label class="field">Plataforma<select id="platform"><option value="steam">Steam</option><option value="xbox">Xbox / Microsoft Store</option></select></label><label class="field">Nome do jogo<input id="gameName" maxlength="50" placeholder="Ex.: meu jogo"></label><label class="field"><span id="idLabel">ID ou link da Steam</span><input id="gameId" maxlength="300" placeholder="Ex.: 730"><small id="idHelp">Use o número do jogo na Steam ou cole o link da página dele.</small></label><label class="field">Imagem do jogo (opcional)<input id="gamePhoto" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG ou WebP, até 5 MB.</small></label><div class="error" id="feedback" role="status"></div><div class="modal-actions"><button class="action primary" id="add" type="button">Adicionar à biblioteca</button></div></div></div></section></div>
 <script src="hd-glass-1.js"></script><script src="hd-glass-2.js"></script><script src="hd-glass-3.js"></script><script src="hd-glass-4.js"></script><script src="hd-glass-5.js"></script><script src="hd-glass-6.js"></script><script src="hd-glass-7.js"></script><script src="hd-glass-8.js"></script><script src="hd-glass-9.js"></script><script src="hd-glass-10.js"></script><script src="apps-ps4-primeiro.js"></script><script src="gta-capa-sem-efeito.js"></script><script src="ps-mode-switch.js?v=1" defer></script><script src="ps5-art-v2.js?v=1" defer></script>  <script src="ps5-wallpaper-v4.js?v=1" defer></script>
 <script src="ps5-profile-v4.js?v=1" defer></script><script src="ps5-scroll-details-v6.js"></script>
+<script>
+/* Acrescenta visual sem modificar biblioteca, perfis ou atalhos. */
+(function () {
+  'use strict';
+  function init() {
+    var nav = document.querySelector('[data-mc-mode-switch]');
+    if (!nav || nav.querySelector('[data-mode="xbox360"]')) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'mc-mode-tab';
+    button.dataset.mode = 'xbox360';
+    button.textContent = 'Xbox 360';
+    button.setAttribute('aria-pressed', 'false');
+    nav.appendChild(button);
+    function sync() {
+      document.body.classList.toggle('mc-mode-xbox360', button.getAttribute('aria-pressed') === 'true');
+    }
+    new MutationObserver(sync).observe(nav, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }, {once:true});
+  else setTimeout(init, 0);
+})();
+
+</script>
 </body></html>
