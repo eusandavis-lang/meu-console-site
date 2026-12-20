@@ -1,0 +1,28 @@
+/* Marcas por console: uma só visível em cada modo. */
+.brand .mc-logo {display:none;width:auto;height:25px;max-width:150px;object-fit:contain;object-position:left center;}
+body:not(.mc-mode-ps5):not(.mc-mode-xbox360) .brand .mc-logo-ps4 {display:block;filter:brightness(0) invert(1);}
+body.mc-mode-ps5 .brand .mc-logo-ps5 {display:block;filter:brightness(0) invert(1);height:27px;}
+body.mc-mode-xbox360 .brand .mc-logo-xbox {display:block;height:24px;}
+body .brand {flex:none;min-width:0;}
+/* Dashboard inspirada na versão Metro do Xbox 360. */
+body.mc-mode-xbox360 {background:linear-gradient(180deg,#f8faf6 0%,#e4eadd 62%,#c9dca9 100%);color:#30392b;}
+body.mc-mode-xbox360 .app {padding-top:0;}
+body.mc-mode-xbox360 .top {height:76px;padding:0 6%;border:0;background:transparent;}
+body.mc-mode-xbox360 .system-row {height:30px;padding:0 6%;font-size:17px;color:#63775b;}
+body.mc-mode-xbox360 .content {padding-top:10px;}
+body.mc-mode-xbox360 .lead {margin:0 6% 12px;min-height:76px;border-bottom:3px solid #81be36;}
+body.mc-mode-xbox360 .eyebrow {display:inline-block;padding:8px 18px;background:#71b928;color:white;font-size:13px;letter-spacing:.08em;}
+body.mc-mode-xbox360 .lead h1 {font-size:29px;font-weight:300;color:#34412d;}
+body.mc-mode-xbox360 .rail {gap:10px;padding:8px 6% 20px;scroll-padding-inline:6%;}
+body.mc-mode-xbox360 .tile {flex-basis:clamp(145px,15vw,205px);width:clamp(145px,15vw,205px);padding:6px;background:#70b52d;}
+body.mc-mode-xbox360 .cover {border:0;border-radius:0;box-shadow:none;background:#4e9c19;}
+body.mc-mode-xbox360 .tile.selected .cover,body.mc-mode-xbox360 .tile:focus-visible .cover {transform:none;border:0;box-shadow:none;}
+body.mc-mode-xbox360 .tile.selected,body.mc-mode-xbox360 .tile:focus-visible {outline:3px solid #559d19;outline-offset:3px;background:#589c20;}
+body.mc-mode-xbox360 .tile-title,body.mc-mode-xbox360 .tile.selected .tile-title {padding:8px 3px 3px;color:#fff;font-size:14px;}
+body.mc-mode-xbox360 .details {margin:0 6%;padding:16px 18px;background:#ffffffb8;border-left:5px solid #70b52d;}
+body.mc-mode-xbox360 .details h2 {font-size:24px;}
+body.mc-mode-xbox360 .action.primary {border:0;border-radius:0;background:#65b526;}
+@media(max-width:700px){.brand .mc-logo{height:19px;max-width:92px}body.mc-mode-ps5 .brand .mc-logo-ps5{height:19px}body.mc-mode-xbox360 .brand .mc-logo-xbox{height:18px}body.mc-mode-xbox360 .top{height:62px;padding-inline:4%}body.mc-mode-xbox360 .lead{margin-inline:4%}body.mc-mode-xbox360 .rail{padding-inline:4%}body.mc-mode-xbox360 .details{margin-inline:4%}}
+@media(max-width:380px){.brand .mc-logo{max-width:70px}.clock{font-size:15px!important}.top-right{gap:2px!important}}
+/* A fileira fica abaixo do cabeçalho e do rótulo Jogos em telas baixas. */
+@media(max-height:560px) and (min-width:701px){body.mc-mode-ps5{--mc-rail-top:108px;}}
