@@ -1,0 +1,237 @@
+/* Modos adicionais do Meu Console. Todas as regras ficam isoladas por modo. */
+
+/* PlayStation 2 — céu profundo, esfera de luz e partículas orbitais. */
+body.mc-mode-ps2 {
+  color: #edf5ff;
+  background:
+    radial-gradient(ellipse at 50% 112%, #183e8d 0, transparent 48%),
+    radial-gradient(ellipse at 50% 45%, #102d73 0, transparent 62%),
+    linear-gradient(160deg, #03091f 0%, #071742 54%, #091e56 100%);
+  --mc-ps2-glow: #80baff;
+}
+body.mc-mode-ps2:before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  width: clamp(190px, 34vw, 430px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 27%, #d8ecff 0, #87b9f5 4%, #426dc4 13%, #1c397d 33%, #111e50 61%, #0a1235 72%, transparent 73%);
+  filter: drop-shadow(0 0 25px #629aff6b) drop-shadow(0 0 80px #416cd83b);
+  opacity: .76;
+}
+body.mc-mode-ps2:after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 28%, #d7e8ff 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 19%, #b4d5ff 0 1px, transparent 2px),
+    radial-gradient(circle at 83% 66%, #d7e8ff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 15% 72%, #8cbcff 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 11%, #d7e8ff 0 1px, transparent 2px),
+    linear-gradient(180deg, #02091a55, transparent 45%, #07143a66);
+}
+body.mc-mode-ps2 .waves { display: none; }
+body.mc-mode-ps2 .top { border-bottom: 1px solid #8ebcff35; }
+body.mc-mode-ps2 .brand, body.mc-mode-ps2 .top-right,
+body.mc-mode-ps2 .system-row { color: #e2eeff; }
+body.mc-mode-ps2 .brand-mark { border-color: #a9ceff88; box-shadow: 0 0 16px #75aaff36; }
+body.mc-mode-ps2 .avatar { color: #09204f; background: linear-gradient(145deg, #e6f1ff, #83b5ee); }
+body.mc-mode-ps2 .eyebrow { color: #9fcaff; }
+body.mc-mode-ps2 .lead h1 { color: #f4f8ff; text-shadow: 0 2px 18px #02091b; }
+body.mc-mode-ps2 .rail { gap: 16px; }
+body.mc-mode-ps2 .cover {
+  border-radius: 50%;
+  border: 2px solid #9bc5ff38;
+  background: radial-gradient(circle at 34% 28%, #3766ae, #172b67 55%, #0a143d);
+  box-shadow: 0 8px 25px #020817a6, inset 0 0 22px #8bbaff18;
+}
+body.mc-mode-ps2 .tile.selected .cover,
+body.mc-mode-ps2 .tile:focus-visible .cover {
+  border-color: #c5e0ff;
+  box-shadow: 0 0 0 3px #639bff66, 0 0 28px #82b5ff70;
+}
+body.mc-mode-ps2 .cover-fallback { border-radius: 50%; background: linear-gradient(145deg, #315ea5, #101d4d 75%); }
+body.mc-mode-ps2 .tile-title, body.mc-mode-ps2 .tile.selected .tile-title { color: #e0ebff; }
+body.mc-mode-ps2 .details h2 { color: #f2f7ff; }
+body.mc-mode-ps2 .details p, body.mc-mode-ps2 .hint { color: #bdcfee; }
+body.mc-mode-ps2 .action { border-color: #9cc5ff8c; background: #091c48d9; }
+body.mc-mode-ps2 .action.primary { color: #092050; background: #dcecff; border-color: #dcecff; }
+body.mc-mode-ps2 .action:hover, body.mc-mode-ps2 .action:focus-visible { color: #071638; background: #fff; }
+body.mc-mode-ps2 .modal { background: linear-gradient(150deg, #1d4384, #071a42); border-color: #9cc5ff80; }
+body.mc-mode-ps2 .field input, body.mc-mode-ps2 .field select { background: #071a40; }
+
+/* Xbox One — dashboard de lançamento, carvão e verde-lima, com mosaicos largos. */
+body.mc-mode-xboxone {
+  color: #f4f7f4;
+  background:
+    radial-gradient(ellipse at 82% 8%, #285d22 0, transparent 34%),
+    radial-gradient(ellipse at 6% 90%, #164329 0, transparent 43%),
+    linear-gradient(135deg, #101512 0%, #1b211d 58%, #111812 100%);
+  --mc-xbox-green: #79c93b;
+}
+body.mc-mode-xboxone:after { background: linear-gradient(180deg, #070b0870, transparent 42%, #07140b4d); }
+body.mc-mode-xboxone .waves { display: none; }
+body.mc-mode-xboxone .top { border-bottom: 1px solid #a0c98730; background: #090d0b44; }
+body.mc-mode-xboxone .brand, body.mc-mode-xboxone .top-right,
+body.mc-mode-xboxone .system-row { color: #e8f0e5; }
+body.mc-mode-xboxone .brand-mark { color: #fff; border-color: #8bcc5b; box-shadow: 0 0 16px #73c84535; }
+body.mc-mode-xboxone .avatar { color: #13240d; background: linear-gradient(145deg, #d5f1be, #79c943); }
+body.mc-mode-xboxone .eyebrow { color: #a9d989; }
+body.mc-mode-xboxone .lead h1 { color: #f4f7f1; text-shadow: 0 2px 14px #000; }
+body.mc-mode-xboxone .rail { gap: 10px; padding-top: 14px; }
+body.mc-mode-xboxone .tile {
+  flex-basis: clamp(190px, 23vw, 310px);
+  width: clamp(190px, 23vw, 310px);
+  padding: 6px;
+  background: #242b25;
+  border: 1px solid #8da18455;
+  box-shadow: 0 8px 22px #0006;
+}
+body.mc-mode-xboxone .cover {
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(135deg, #234b25, #121c15);
+  box-shadow: none;
+}
+body.mc-mode-xboxone .cover-fallback { background: linear-gradient(135deg, #315c2d, #15231a); }
+body.mc-mode-xboxone .tile.selected, body.mc-mode-xboxone .tile:focus-visible {
+  outline: 2px solid #a5e66d;
+  outline-offset: 2px;
+  background: #344331;
+}
+body.mc-mode-xboxone .tile.selected .cover, body.mc-mode-xboxone .tile:focus-visible .cover {
+  border-color: transparent;
+  transform: none;
+  box-shadow: inset 0 0 0 2px #a5e66d;
+}
+body.mc-mode-xboxone .tile-title, body.mc-mode-xboxone .tile.selected .tile-title { color: #e5eddf; padding: 10px 5px 3px; }
+body.mc-mode-xboxone .details { border-left: 3px solid #78c93a; padding-left: 18px; }
+body.mc-mode-xboxone .details h2 { color: #f4f7f1; }
+body.mc-mode-xboxone .details p, body.mc-mode-xboxone .hint { color: #c5d0c0; }
+body.mc-mode-xboxone .action { border-color: #9db3948a; background: #19231c; }
+body.mc-mode-xboxone .action.primary { color: #15210e; background: #8bd14d; border-color: #8bd14d; }
+body.mc-mode-xboxone .action.subtle { color: #e3ebdf; }
+body.mc-mode-xboxone .action:hover, body.mc-mode-xboxone .action:focus-visible { color: #14200e; background: #eff8e9; }
+body.mc-mode-xboxone .modal { background: linear-gradient(145deg, #293d2b, #111b14); border-color: #8dbb76; }
+body.mc-mode-xboxone .field input, body.mc-mode-xboxone .field select { background: #141d16; }
+
+/* Xbox Series S — palco claro, foco gráfico e biblioteca posicionada abaixo. */
+body.mc-mode-series-s {
+  color: #f8fbff;
+  background:
+    radial-gradient(ellipse at 76% 26%, #8fd8f2 0, #2b8dc0 22%, transparent 50%),
+    radial-gradient(ellipse at 18% 94%, #1770a8 0, transparent 45%),
+    linear-gradient(145deg, #092843 0%, #07527f 50%, #07385d 100%);
+}
+body.mc-mode-series-s:after { background: linear-gradient(180deg, #07192f35, transparent 44%, #041d3555); }
+body.mc-mode-series-s .waves { display: none; }
+body.mc-mode-series-s .top { border-bottom: 1px solid #c9f3ff40; }
+body.mc-mode-series-s .brand, body.mc-mode-series-s .top-right,
+body.mc-mode-series-s .system-row { color: #effaff; }
+body.mc-mode-series-s .brand-mark { border-color: #b9edff9e; box-shadow: 0 0 18px #9ce3ff40; }
+body.mc-mode-series-s .avatar { color: #06466e; background: linear-gradient(145deg, #effbff, #89d5ef); }
+body.mc-mode-series-s .content { position: relative; isolation: isolate; }
+body.mc-mode-series-s .content:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 4px;
+  right: 5%;
+  width: min(46vw, 540px);
+  height: clamp(170px, 34vh, 360px);
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #c7f5ff55 0, #87ddfa24 38%, transparent 72%);
+  filter: blur(8px);
+}
+body.mc-mode-series-s .eyebrow { color: #bcecff; }
+body.mc-mode-series-s .lead h1 { color: #fff; text-shadow: 0 2px 18px #042039; }
+body.mc-mode-series-s .rail {
+  margin-top: clamp(70px, 13vh, 138px);
+  padding-top: 15px;
+  gap: 17px;
+}
+body.mc-mode-series-s .cover {
+  border-radius: 11px;
+  border: 1px solid #c7f4ff72;
+  background: linear-gradient(145deg, #0b6796, #073856);
+  box-shadow: 0 10px 28px #00182c70;
+}
+body.mc-mode-series-s .cover-fallback { border-radius: 9px; background: linear-gradient(145deg, #1384b4, #075070); }
+body.mc-mode-series-s .tile.selected .cover, body.mc-mode-series-s .tile:focus-visible .cover {
+  border-color: #ecfcff;
+  box-shadow: 0 0 0 2px #86dcf8aa, 0 10px 30px #001a2f80;
+}
+body.mc-mode-series-s .tile-title, body.mc-mode-series-s .tile.selected .tile-title { color: #e8f8ff; }
+body.mc-mode-series-s .details h2 { color: #fff; }
+body.mc-mode-series-s .details p, body.mc-mode-series-s .hint { color: #c8eaf7; }
+body.mc-mode-series-s .action { border-color: #b6eaff99; background: #073b5eae; }
+body.mc-mode-series-s .action.primary { color: #073856; background: #e7f9ff; border-color: #e7f9ff; }
+body.mc-mode-series-s .action.subtle { background: #075177a8; }
+body.mc-mode-series-s .action:hover, body.mc-mode-series-s .action:focus-visible { color: #063752; background: #fff; }
+body.mc-mode-series-s .modal { background: linear-gradient(145deg, #126895, #073251); border-color: #a8e6f8; }
+body.mc-mode-series-s .field input, body.mc-mode-series-s .field select { background: #073b5a; }
+
+/* Xbox 360 Metro — refino claro e verde, mantendo o mosaico funcional. */
+body.mc-mode-xbox360 {
+  color: #34402e;
+  background:
+    radial-gradient(ellipse at 83% 5%, #c5e2a3 0, transparent 34%),
+    linear-gradient(160deg, #f7f9f5 0%, #e8eee2 60%, #d0dfbd 100%);
+}
+body.mc-mode-xbox360:after { background: linear-gradient(180deg, #ffffff4a, transparent 48%, #789e4b20); }
+body.mc-mode-xbox360 .waves { display: none; }
+body.mc-mode-xbox360 .top { border-bottom: 1px solid #afc4a2; background: #ffffff4d; }
+body.mc-mode-xbox360 .brand, body.mc-mode-xbox360 .top-right,
+body.mc-mode-xbox360 .system-row { color: #46553e; }
+body.mc-mode-xbox360 .brand-mark { border-color: #75a95b; background: linear-gradient(145deg, #8dce50, #4b961f); color: white; }
+body.mc-mode-xbox360 .avatar { color: #fff; background: linear-gradient(145deg, #91d34f, #4a951f); }
+body.mc-mode-xbox360 .eyebrow { color: #fff; background: #6eaa32; padding: 7px 13px; }
+body.mc-mode-xbox360 .lead h1 { color: #34432f; text-shadow: none; }
+body.mc-mode-xbox360 .rail { gap: 10px; }
+body.mc-mode-xbox360 .tile { flex-basis: clamp(148px, 15vw, 210px); width: clamp(148px, 15vw, 210px); padding: 6px; background: #70ad35; }
+body.mc-mode-xbox360 .cover { border: 0; border-radius: 0; box-shadow: none; background: #5b9c2b; }
+body.mc-mode-xbox360 .cover-fallback { background: linear-gradient(135deg, #79bb3d, #4b8c22); }
+body.mc-mode-xbox360 .tile.selected, body.mc-mode-xbox360 .tile:focus-visible { outline: 3px solid #4e8c25; outline-offset: 2px; background: #588f29; }
+body.mc-mode-xbox360 .tile.selected .cover, body.mc-mode-xbox360 .tile:focus-visible .cover { transform: none; border: 0; box-shadow: none; }
+body.mc-mode-xbox360 .tile-title, body.mc-mode-xbox360 .tile.selected .tile-title { color: #fff; padding: 8px 3px 3px; }
+body.mc-mode-xbox360 .details { padding: 15px 18px; background: #ffffffa6; border-left: 5px solid #70ad35; }
+body.mc-mode-xbox360 .details h2 { color: #35422f; }
+body.mc-mode-xbox360 .details p, body.mc-mode-xbox360 .hint { color: #56694d; }
+body.mc-mode-xbox360 .action { color: #394a32; border-color: #91a984; background: #f5f8f1; }
+body.mc-mode-xbox360 .action.primary { color: #fff; border-color: #65a92b; background: #65a92b; }
+body.mc-mode-xbox360 .action.subtle { color: #405337; background: #f9fbf7; }
+body.mc-mode-xbox360 .action:hover, body.mc-mode-xbox360 .action:focus-visible { color: #fff; border-color: #4d8e20; background: #4d8e20; }
+body.mc-mode-xbox360 .modal { color: #34402e; background: linear-gradient(145deg, #f6f9f2, #dce9d0); border-color: #8fac7e; }
+body.mc-mode-xbox360 .modal p, body.mc-mode-xbox360 .field { color: #4e6045; }
+body.mc-mode-xbox360 .field input, body.mc-mode-xbox360 .field select { color: #263522; background: #fff; border-color: #91aa82; }
+body.mc-mode-xbox360 .error { color: #8b382e; }
+
+@media (max-width: 700px) {
+  body.mc-mode-xboxone .tile { flex-basis: 190px; width: 190px; }
+  body.mc-mode-series-s .rail { margin-top: clamp(55px, 11vh, 100px); }
+  body.mc-mode-series-s .content:before { right: -8%; width: 72vw; height: 210px; }
+  body.mc-mode-xbox360 .tile { flex-basis: 145px; width: 145px; }
+}
+@media (max-width: 420px) {
+  body.mc-mode-ps2:before { width: 210px; top: 43%; }
+  body.mc-mode-series-s .rail { margin-top: 48px; }
+  body.mc-mode-xboxone .tile { flex-basis: 172px; width: 172px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.mc-mode-ps2:before { animation: mc-ps2-orb-breathe 9s ease-in-out infinite alternate; }
+  @keyframes mc-ps2-orb-breathe {
+    from { opacity: .58; filter: drop-shadow(0 0 18px #629aff55); }
+    to { opacity: .83; filter: drop-shadow(0 0 34px #629aff88); }
+  }
+}
