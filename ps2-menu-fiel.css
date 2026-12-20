@@ -1,0 +1,14 @@
+.mc-ps2-menu,.mc-ps2-back{display:none}
+body.mc-mode-ps2.mc-ps2-home .content{min-height:calc(100svh - 77px)}
+body.mc-mode-ps2.mc-ps2-home .lead,body.mc-mode-ps2.mc-ps2-home .rail,body.mc-mode-ps2.mc-ps2-home .details,body.mc-mode-ps2.mc-ps2-home .hint,body.mc-mode-ps2.mc-ps2-home .mc-ps2-back{display:none!important}
+body.mc-mode-ps2.mc-ps2-home .mc-ps2-menu{display:block;position:relative;z-index:2;margin:clamp(80px,17vh,170px) 0 0 clamp(40px,18vw,270px);min-height:240px}
+body.mc-mode-ps2 .mc-ps2-primary,body.mc-mode-ps2 .mc-ps2-settings{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+body.mc-mode-ps2 .mc-ps2-menu [hidden]{display:none!important}
+body.mc-mode-ps2 .mc-ps2-menu button{position:relative;padding:3px 10px 3px 30px;border:0;background:transparent;color:#dbe6fa;font:300 clamp(20px,2.5vw,30px) 'Segoe UI',Arial,sans-serif;letter-spacing:.02em;text-align:left;cursor:pointer;text-shadow:0 0 15px #8dbaff55}
+body.mc-mode-ps2 .mc-ps2-menu button:before{content:'';position:absolute;left:2px;top:50%;width:12px;height:12px;transform:translateY(-50%);border-radius:50%;background:#b9d8ff;box-shadow:0 0 10px #9cd0ff,0 0 28px #a8caff}
+body.mc-mode-ps2 .mc-ps2-menu button:hover,body.mc-mode-ps2 .mc-ps2-menu button:focus-visible{color:#fff;outline:1px solid #a8ceff7a;outline-offset:5px}
+body.mc-mode-ps2 .mc-ps2-settings h2{color:#e5efff;font-size:25px;font-weight:300;margin:0 0 10px}
+body.mc-mode-ps2 .mc-ps2-settings button{font-size:18px}
+body.mc-mode-ps2:not(.mc-ps2-home) .mc-ps2-back{display:block;margin:0 0 18px clamp(28px,9vw,142px);padding:7px 13px;color:#cfe4ff;border:1px solid #b5d4ff66;background:#102442a8;cursor:pointer}
+body.mc-mode-ps2.mc-ps2-no-motion::before{animation:none!important}
+@media(max-width:700px){body.mc-mode-ps2.mc-ps2-home .mc-ps2-menu{margin:clamp(90px,20vh,160px) 0 0 10%}body.mc-mode-ps2 .mc-ps2-menu button{font-size:22px}body.mc-mode-ps2 .mc-ps2-settings button{font-size:17px}}
