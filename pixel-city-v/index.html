@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111c">
+  <meta name="description" content="Pixel City — um jogo 3D inicial para explorar e jogar no computador ou celular.">
+  <title>Pixel City — jogo 3D</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Pixel City, jogo 3D">
+    <canvas id="game" aria-label="Mundo 3D do jogo Pixel City"></canvas>
+
+    <header class="topbar" aria-label="Informações do jogo">
+      <a class="brand" href="#game" aria-label="Pixel City">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span><strong>PIXEL CITY</strong><small>JOGO 3D</small></span>
+      </a>
+      <div class="status-group">
+        <div class="stat-card money-card"><span class="stat-icon" aria-hidden="true">$</span><span class="stat-copy"><small>DINHEIRO</small><strong id="money">R$ 0</strong></span></div>
+        <div class="stat-card health-card"><span class="health-dot" aria-hidden="true"></span><span class="stat-copy"><small>SAÚDE</small><strong id="health">100%</strong></span></div>
+      </div>
+    </header>
+
+    <section class="mission-card" aria-label="Missão atual">
+      <span class="mission-kicker"><span class="live-dot" aria-hidden="true"></span> OBJETIVO ATUAL</span>
+      <p id="mission">Explore a cidade</p>
+    </section>
+
+    <p id="prompt" class="prompt" aria-live="polite">WASD para andar <span aria-hidden="true">·</span> Espaço para pular</p>
+
+    <div class="map-frame" aria-label="Minimapa">
+      <span class="map-label">MAPA</span>
+      <canvas id="minimap" aria-label="Minimapa da cidade"></canvas>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <nav id="controls" class="touch-controls" aria-label="Controles de toque">
+      <div class="direction-pad" aria-label="Movimento">
+        <button class="touch-key key-up" type="button" data-key="w" aria-label="Andar para frente">▲</button>
+        <button class="touch-key key-left" type="button" data-key="a" aria-label="Andar para a esquerda">◀</button>
+        <button class="touch-key key-down" type="button" data-key="s" aria-label="Andar para trás">▼</button>
+        <button class="touch-key key-right" type="button" data-key="d" aria-label="Andar para a direita">▶</button>
+      </div>
+      <div class="action-pad" aria-label="Ações">
+        <button class="touch-key action-key jump-key" type="button" data-key="space" aria-label="Pular"><span>↑</span><small>PULAR</small></button>
+        <button class="touch-key action-key interact-key" type="button" data-key="e" aria-label="Interagir"><span>E</span><small>USAR</small></button>
+      </div>
+    </nav>
+
+    <section id="overlay" class="start-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-copy">
+      <div class="welcome-card">
+        <div class="welcome-eyebrow"><span class="live-dot" aria-hidden="true"></span> UMA CIDADE PARA EXPLORAR</div>
+        <h1 id="welcome-title">Pixel <span>City</span></h1>
+        <p id="welcome-copy" class="welcome-copy">Um jogo 3D inicial, feito para explorar e experimentar. Esta versão ainda não é ultra-realista — é o começo de uma cidade jogável.</p>
+        <div class="how-to-play">
+          <h2>Como jogar</h2>
+          <div class="key-guide"><span class="key-cap">W</span><span class="key-cap">A</span><span class="key-cap">S</span><span class="key-cap">D</span><span class="guide-text">Mover</span></div>
+          <div class="key-guide"><span class="key-cap wide">ESPAÇO</span><span class="guide-text">Pular</span></div>
+          <div class="key-guide"><span class="key-cap">E</span><span class="guide-text">Interagir quando disponível</span></div>
+          <p class="touch-note">No celular, use os controles na tela. Para uma visão melhor, vire o aparelho de lado.</p>
+        </div>
+        <button id="start" class="start-button" type="button"><span>Entrar na cidade</span><span class="button-arrow" aria-hidden="true">→</span></button>
+        <p class="small-note">Use fones e explore no seu ritmo.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
