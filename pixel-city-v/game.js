@@ -1,0 +1,2 @@
+const base = new URL('.', import.meta.url);
+Promise.all(['core-a.txt','core-b.txt'].map(p => fetch(new URL(p,base)).then(r => {if(!r.ok) throw Error('Arquivo não carregou'); return r.text()}))).then(parts => {const src=parts.join('').replace("'./world.js'", JSON.stringify(new URL('world.js',base).href)); return import(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));}).catch(err=>{console.error(err);document.getElementById('start').textContent='Erro ao carregar. Reabra a página.';document.getElementById('start').disabled=true;});
