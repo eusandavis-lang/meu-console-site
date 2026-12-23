@@ -64,6 +64,7 @@ button { font: inherit; color: inherit; }
 .jump-key { border-color: rgba(100, 182, 255, .55); }
 .interact-key { width: 53px; height: 53px; border-color: rgba(134, 237, 192, .45); }
 
+.start-overlay[hidden] { display: none; }
 .start-overlay { position: absolute; z-index: 10; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: calc(22px + var(--safe-top)) calc(18px + var(--safe-right)) calc(22px + var(--safe-bottom)) calc(18px + var(--safe-left)); background: linear-gradient(110deg, rgba(5, 12, 20, .8), rgba(6, 15, 25, .45)), radial-gradient(ellipse at 70% 35%, rgba(36, 108, 145, .35), transparent 60%); backdrop-filter: blur(3px); }
 .welcome-card { width: min(100%, 430px); padding: clamp(22px, 4vw, 34px); border: 1px solid rgba(205, 226, 246, .17); border-radius: 23px; background: linear-gradient(145deg, rgba(17, 31, 46, .97), rgba(8, 17, 29, .96)); box-shadow: 0 24px 80px rgba(0,0,0,.45); }
 .welcome-eyebrow { display: flex; align-items: center; gap: 9px; color: #a8bbcd; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
