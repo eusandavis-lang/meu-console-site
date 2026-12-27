@@ -1,0 +1,91 @@
+;
+
+  // A compact tile: fine grain + broad, low-contrast variation gives existing
+  // UV-mapped surfaces a readable micro-normal without image downloads.
+  function makeSurfaceMaps() {
+    const size = 96, canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const image = ctx.createImageData(size, size);
+    let seed = 92731;
+    const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const h = new Float32Array(size * size);
+    for (let i = 0; i < h.length; i++) h[i] = 0.38 + rand() * 0.24;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const i = y * size + x, p = i * 4, v = Math.round((0.58 + h[i] * 0.34) * 255);
+      image.data[p] = image.data[p + 1] = image.data[p + 2] = v; image.data[p + 3] = 255;
+    }
+    ctx.putImageData(image, 0, 0);
+    const roughness = new THREE.CanvasTexture(canvas);
+    roughness.wrapS = roughness.wrapT = THREE.RepeatWrapping;
+    roughness.colorSpace = THREE.NoColorSpace;
+    generated.add(roughness);
+
+    const normalCanvas = document.createElement('canvas');
+    normalCanvas.width = normalCanvas.height = size;
+    const nctx = normalCanvas.getContext('2d', { alpha: false });
+    const ni = nctx.createImageData(size, size), strength = 0.72;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const i = y * size + x, l = h[y * size + (x + size - 1) % size], r = h[y * size + (x + 1) % size];
+      const u = h[((y + size - 1) % size) * size + x], d = h[((y + 1) % size) * size + x];
+      let nx = -(r - l) * strength, ny = -(d - u) * strength, nz = 1;
+      const len = Math.hypot(nx, ny, nz), p = i * 4;
+      ni.data[p] = Math.round((nx / len * .5 + .5) * 255);
+      ni.data[p + 1] = Math.round((ny / len * .5 + .5) * 255);
+      ni.data[p + 2] = Math.round((nz / len * .5 + .5) * 255); ni.data[p + 3] = 255;
+    }
+    nctx.putImageData(ni, 0, 0);
+    const normal = new THREE.CanvasTexture(normalCanvas);
+    normal.wrapS = normal.wrapT = THREE.RepeatWrapping;
+    normal.colorSpace = THREE.NoColorSpace;
+    generated.add(normal);
+    return { normal, roughness };
+  }
+
+  let surfaceMaps = null;
+  if (typeof document !== 'undefined' && document.createElement) {
+    try { surfaceMaps = makeSurfaceMaps(); } catch (e) { console.warn('Material FX: CanvasTexture indisponível', e); }
+  }
+  const targetMats = new Set();
+  for (const [key, material] of Object.entries(M)) {
+    if (!material || !material.isMeshStandardMaterial || targetMats.has(material)) continue;
+    targetMats.add(material);
+    // Existing color maps stay intact (including original canvas/PBR maps).
+    if (surfaceMaps && ['asphalt', 'stucco', 'grass', 'soil', 'pavement', 'roof'].includes(key)) {
+      const normal = surfaceMaps.normal.clone(), rough = surfaceMaps.roughness.clone();
+      generated.add(normal); generated.add(rough);
+      if (material.map) { normal.repeat.copy(material.map.repeat); rough.repeat.copy(material.map.repeat); }
+      material.normalMap = normal;
+      material.normalScale.set(key === 'asphalt' ? .18 : .10, key === 'asphalt' ? .18 : .10);
+      material.roughnessMap = rough;
+    }
+    if (material.isMeshStandardMaterial) {
+      material.roughness = Math.min(1, Math.max(.16, material.roughness ?? .82));
+      material.needsUpdate = true;
+    }
+  }
+
+  function addBikeDetails(root) {
+    if (!root) return;
+    activeBike = root;
+    // The sole Group child is the chassis, which pitches during a wheelie.
+    activeMount = root.children.find(child => child.isGroup) || root;
+    // Emissive material maps add a defined lens core, rather than flattening the
+    // headlight and indicators into an over-bright uniform glow.
+    if (typeof document !== 'undefined') {
+      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 32;
+      const c = canvas.getContext('2d');
+      if (c) {
+        c.fillStyle = '#000'; c.fillRect(0, 0, 32, 32);
+        const g = c.createRadialGradient(16, 16, 2, 16, 16, 16);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(.42, '#ffffd7'); g.addColorStop(1, '#000000');
+        c.fillStyle = g; c.fillRect(0, 0, 32, 32);
+        const emissiveMap = new THREE.CanvasTexture(canvas);
+        emissiveMap.colorSpace = THREE.NoColorSpace; generated.add(emissiveMap);
+        const changed = new Map();
+        root.traverse(obj => {
+          if (!obj.isMesh || !obj.material) return;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          const next = mats.map(mat => {
+            if (!mat || !mat.emissive || mat.emissive.getHex() === 0 || changed.has(mat)) return changed.get(mat) || mat;
+            const copy = mat.clone(); copy.emissiveMap = emissiveMa
