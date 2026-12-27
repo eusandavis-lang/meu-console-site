@@ -1,0 +1,103 @@
+,0.5, 0,0,0,1
+  );
+  const mirrorWorldPosition = new THREE.Vector3();
+  const cameraWorldPosition = new THREE.Vector3();
+  const rotationMatrix = new THREE.Matrix4();
+  const normal = new THREE.Vector3();
+  const view = new THREE.Vector3();
+  const targetPoint = new THREE.Vector3();
+  const lookAtPosition = new THREE.Vector3();
+  const plane = new THREE.Plane();
+  const clipPlane = new THREE.Vector4();
+  const q = new THREE.Vector4();
+  const textureMatrix = puddle.material.uniforms.textureMatrix.value;
+  const renderInterval = interval || (mobile ? 3 : 2);
+  let tick = 0, disposed = false;
+
+  function updateReflection(force = false) {
+    if (disposed || (!force && (++tick % renderInterval !== 0))) return;
+    puddle.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    mirrorWorldPosition.setFromMatrixPosition(puddle.matrixWorld);
+    cameraWorldPosition.setFromMatrixPosition(camera.matrixWorld);
+    rotationMatrix.extractRotation(puddle.matrixWorld);
+    normal.set(0, 0, 1).applyMatrix4(rotationMatrix).normalize();
+
+    // Reflect camera position, viewing direction and up vector across the puddle plane.
+    view.subVectors(mirrorWorldPosition, cameraWorldPosition);
+    if (view.dot(normal) > 0) return;
+    view.reflect(normal).negate().add(mirrorWorldPosition);
+    mirrorCamera.position.copy(view);
+    rotationMatrix.extractRotation(camera.matrixWorld);
+    lookAtPosition.set(0, 0, -1).applyMatrix4(rotationMatrix).add(cameraWorldPosition);
+    targetPoint.subVectors(mirrorWorldPosition, lookAtPosition).reflect(normal).negate().add(mirrorWorldPosition);
+    mirrorCamera.up.set(0, 1, 0).applyMatrix4(rotationMatrix).reflect(normal);
+    mirrorCamera.near = camera.near;
+    mirrorCamera.far = camera.far;
+    mirrorCamera.aspect = camera.aspect;
+    mirrorCamera.fov = camera.fov;
+    mirrorCamera.zoom = camera.zoom;
+    mirrorCamera.updateProjectionMatrix();
+    mirrorCamera.lookAt(targetPoint);
+    mirrorCamera.updateMatrixWorld(true);
+    mirrorCamera.matrixWorldInverse.copy(mirrorCamera.matrixWorld).invert();
+
+    // Oblique near-plane clipping keeps geometry below the waterline out of the reflection.
+    plane.setFromNormalAndCoplanarPoint(normal, mirrorWorldPosition).applyMatrix4(mirrorCamera.matrixWorldInverse);
+    clipPlane.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+    const projection = mirrorCamera.projectionMatrix;
+    const e = projection.elements;
+    q.x = (Math.sign(clipPlane.x) + e[8]) / e[0];
+    q.y = (Math.sign(clipPlane.y) + e[9]) / e[5];
+    q.z = -1;
+    q.w = (1 + e[10]) / e[14];
+    const scale = 2 / clipPlane.dot(q);
+    clipPlane.multiplyScalar(scale);
+    e[2] = clipPlane.x; e[6] = clipPlane.y; e[10] = clipPlane.z + 1 - 0.001; e[14] = clipPlane.w;
+
+    textureMatrix.copy(bias).multiply(mirrorCamera.projectionMatrix)
+      .multiply(mirrorCamera.matrixWorldInverse).multiply(puddle.matrixWorld);
+
+    const oldTarget = renderer.getRenderTarget();
+    const oldXr = renderer.xr.enabled;
+    const oldShadowAuto = renderer.shadowMap.autoUpdate;
+    const oldBackground = scene.background;
+    puddle.visible = false; // jamais reflet recursivo da própria poça
+    renderer.xr.enabled = false;
+    renderer.shadowMap.autoUpdate = false;
+    try {
+      renderer.setRenderTarget(target);
+      renderer.clear(true, true, true);
+      renderer.render(scene, mirrorCamera);
+    } finally {
+      puddle.visible = true;
+      scene.background = oldBackground;
+      renderer.shadowMap.autoUpdate = oldShadowAuto;
+      renderer.xr.enabled = oldXr;
+      renderer.setRenderTarget(oldTarget);
+    }
+  }
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    scene.remove(puddle);
+    puddle.geometry.dispose();
+    puddle.material.dispose();
+    target.dispose();
+  }
+  activeReflection = { updateReflection, dispose, puddle, target, mirrorCamera };
+  return activeReflection;
+}
+
+export function updateReflection(force = false) {
+  if (activeReflection) activeReflection.updateReflection(force);
+}
+
+let _postVisual=null,_materialVisual=null,_ambientVisual=false,_reflectionVisual=false;
+function prepareVisuals(){
+ try{_materialVisual=initMaterialFX({THREE,scene,M,bikeRoot})}catch(e){console.warn('Materiais:',e)}
+ try{bindAmbientFX({THREE,scene,camera,getBike:()=>bikeRoot,getState:()=>({speed,x,z,heading})});_ambientVisual=!!initAmbientFX()}catch(e){console.warn('Ambiente:',e)}
+ try{initReflection({THREE,scene,camera,renderer,interval:innerWidth<700?6:3});_reflectionVisual=true}catch(e){console.warn('Reflexo:',e)}
+ try{_postVisual=initPostFX({THREE,renderer,scene,camera,quality:innerWidth<700?'low':'high'})}catch(e){console.warn('Pos:',e)}
+}
