@@ -1,0 +1,105 @@
+/*
+ * Grau de Rua — pós-processamento leve para Three.js r160.
+ * Sem imports: passe a instância THREE já usada pelo jogo.
+ * Uso:
+ *   const fx = initPostFX({ THREE, renderer, scene, camera });
+ *   // no loop: fx.renderPostFX();  (ou renderPostFX() se preferir função solta)
+ * A passagem padrão é baixa resolução e os efeitos falham fechados para render normal.
+ */
+export function initPostFX({ THREE, renderer, scene, camera, sunPosition = [-70, 125, 35], quality } = {}) {
+  let enabled = false, target = null, quadScene = null, quadCamera = null, material = null;
+  let width = 0, height = 0;
+  const originalToneMapping = renderer && renderer.toneMapping;
+  const sun = THREE && new THREE.Vector3(...sunPosition);
+  const api = { enabled: false, renderPostFX, dispose };
+  activePostFX = api;
+
+  function renderPostFX() {
+    if (!enabled) { renderer.render(scene, camera); return; }
+    try {
+      const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+      const dprArea = size.x * size.y;
+      const scale = quality === 'high' ? 0.9 : (quality === 'low' ? 0.7 : 0.8);
+      const cap = 768 * 1024;
+      const fit = Math.min(scale, Math.sqrt(cap / Math.max(1, dprArea)));
+      const w = Math.max(2, Math.floor(size.x * fit));
+      const h = Math.max(2, Math.floor(size.y * fit));
+      if (w !== width || h !== height) {
+        target.setSize(w, h); width = w; height = h;
+        material.uniforms.uTexel.value.set(1 / w, 1 / h);
+      }
+      // Capture scene in linear color; grading/tone mapping happen once in the final pass.
+      const oldTone = renderer.toneMapping;
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.setRenderTarget(target);
+      renderer.clear(true, true, true);
+      renderer.render(scene, camera);
+      renderer.setRenderTarget(null);
+      renderer.toneMapping = oldTone;
+
+      const sunNdc = sun.clone().project(camera);
+      material.uniforms.uSun.value.set((sunNdc.x + 1) * 0.5, (sunNdc.y + 1) * 0.5);
+      material.uniforms.uSunStrength.value = sunNdc.z > -1 && sunNdc.z < 1 ? 1 : 0;
+      renderer.render(quadScene, quadCamera);
+    } catch (err) {
+      try { renderer.setRenderTarget(null); renderer.toneMapping = originalToneMapping; } catch (_) {}
+      enabled = api.enabled = false;
+      console.warn('PostFX desativado; usando render direto.', err);
+      renderer.render(scene, camera);
+    }
+  }
+
+  function dispose() {
+    enabled = api.enabled = false;
+    if (activePostFX === api) activePostFX = null;
+    if (target) target.dispose();
+    if (material) material.dispose();
+    if (quadScene && quadScene.children[0]) quadScene.remove(quadScene.children[0]);
+    target = material = quadScene = quadCamera = null;
+  }
+
+  if (!THREE || !renderer || !scene || !camera) return api;
+  try {
+    // UnsignedByte is broadly supported and keeps the small mobile target inexpensive.
+    target = new THREE.WebGLRenderTarget(2, 2, {
+      format: THREE.RGBAFormat, type: THREE.UnsignedByteType,
+      minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+      depthBuffer: true, stencilBuffer: false
+    });
+    target.texture.generateMipmaps = false;
+    material = new THREE.ShaderMaterial({
+      uniforms: {
+        tDiffuse: { value: target.texture },
+        uTexel: { value: new THREE.Vector2(1 / 2, 1 / 2) },
+        uSun: { value: new THREE.Vector2(0.5, 0.5) },
+        uSunStrength: { value: 1 },
+        uBloom: { value: 0.20 },
+        uShafts: { value: 0.075 }
+      },
+      vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }`,
+      fragmentShader: `
+        uniform sampler2D tDiffuse;
+        uniform vec2 uTexel, uSun;
+        uniform float uSunStrength, uBloom, uShafts;
+        varying vec2 vUv;
+        #include <tonemapping_pars_fragment>
+        #include <colorspace_pars_fragment>
+        float lum(vec3 c){ return dot(c, vec3(0.2126,0.7152,0.0722)); }
+        vec3 glowAt(vec2 p){
+          vec3 c=texture2D(tDiffuse,p).rgb;
+          return c * max(lum(c)-0.72,0.0) / max(lum(c),0.001);
+        }
+        void main(){
+          vec3 base=texture2D(tDiffuse,vUv).rgb;
+          vec2 t=uTexel;
+          vec3 bloom=glowAt(vUv)*0.22;
+          bloom += (glowAt(vUv+vec2(t.x,0.0))+glowAt(vUv-vec2(t.x,0.0))
+                   +glowAt(vUv+vec2(0.0,t.y))+glowAt(vUv-vec2(0.0,t.y)))*0.14;
+          bloom += (glowAt(vUv+t)+glowAt(vUv-t)
+                   +glowAt(vUv+vec2(t.x,-t.y))+glowAt(vUv+vec2(-t.x,t.y)))*0.055;
+          // Screen-space light shafts: sparse radial samples toward the projected sun.
+          // This is a cheap image-space approximation, not participating-media ray tracing.
+          vec2 delta=(uSun-vUv)*0.115;
+          vec3 shafts=vec3(0.0); float decay=1.0;
+          for(int i=0;i<7;i++){
+            vec2 p=cl
