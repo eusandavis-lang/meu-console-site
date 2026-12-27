@@ -1,0 +1,15 @@
+function proceduralStreetDetails(){
+ // Grade já existente: ruas a cada 82 m, ROAD=24; itens ficam fora da calçada (borda em 15,8 m).
+ const postGeo=new THREE.CylinderGeometry(.09,.14,1,7),lampGeo=new THREE.SphereGeometry(.2,8,6),signGeo=new THREE.BoxGeometry(.72,.52,.09),
+  postMat=new THREE.MeshStandardMaterial({color:0x526b63,roughness:.82}),lampMat=new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0x9c5c20,emissiveIntensity:.32,roughness:.35}),signMat=new THREE.MeshStandardMaterial({color:0xf2d89d,roughness:.75}),
+  posts=new THREE.InstancedMesh(postGeo,postMat,168),lamps=new THREE.InstancedMesh(lampGeo,lampMat,168),signs=new THREE.InstancedMesh(signGeo,signMat,56),o=new THREE.Object3D();
+ let n=0,sn=0;
+ for(let axis=0;axis<2;axis++)for(let ri=-3;ri<=3;ri++)for(let seg=-3;seg<3;seg++)for(let side of [-1,1]){
+  const along=ri*82+seg*82+41,edge=ri*82+side*18.2,x=axis===0?along:edge,z=axis===0?edge:along;
+  o.position.set(x,2.15,z);o.scale.set(1,4.3,1);o.rotation.set(0,0,0);o.updateMatrix();posts.setMatrixAt(n,o.matrix);
+  o.position.set(x,4.42,z);o.scale.set(1,1,1);o.updateMatrix();lamps.setMatrixAt(n,o.matrix);lamps.setColorAt(n,new THREE.Color((ri+seg+side+axis)%2?0xffd27a:0xffe5a8));n++;
+  if((ri+seg+side+axis)%3===0){o.position.set(x,2.6,z);o.scale.set(1,1,1);o.rotation.set(0,axis===0?Math.PI/2:0,0);o.updateMatrix();signs.setMatrixAt(sn,o.matrix);signs.setColorAt(sn,new THREE.Color(sn%2?0x5d9180:0xd9a861));sn++}
+ }
+ posts.count=lamps.count=n;signs.count=sn;posts.castShadow=lamps.castShadow=signs.castShadow=false;posts.receiveShadow=lamps.receiveShadow=signs.receiveShadow=true;scene.add(posts,lamps,signs);
+}
+// Invocação: após city() e tropicalDetails(), antes de scenery(), chame proceduralStreetDetails();
