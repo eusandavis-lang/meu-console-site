@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#f09d55">
+  <title>Cidade Brasil: Rio — protótipo</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#edb879;color:#fff;touch-action:none}
+    canvas{display:block;width:100%;height:100%;outline:none}
+    #hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));text-shadow:0 2px 8px #192321}
+    .topline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .brand,.speedbox,.hint{background:rgba(14,30,32,.58);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px}
+    .brand strong{display:block;font-size:14px;letter-spacing:.11em;text-transform:uppercase}.brand small{opacity:.78;font-size:11px}
+    .speedbox{text-align:right;min-width:106px}.speedbox b{font-size:24px;line-height:1}.speedbox small{display:block;opacity:.78;font-size:10px;letter-spacing:.1em}
+    .bottomline{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+    .hint{font-size:12px;line-height:1.45;max-width:330px;opacity:.92}
+    #controls{display:none;gap:10px;align-items:flex-end;pointer-events:auto;user-select:none}
+    .cluster{display:flex;gap:8px;align-items:flex-end}
+    .padbtn{width:58px;height:58px;border:1px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(15,32,34,.56);color:white;font-size:23px;font-weight:700;box-shadow:0 4px 18px #15242155;touch-action:none;display:grid;place-items:center}
+    .padbtn.go{width:68px;height:68px;border-radius:22px;background:rgba(228,117,56,.78);font-size:12px;letter-spacing:.05em}
+    .padbtn:active,.padbtn.pressed{background:rgba(255,190,106,.85);transform:scale(.97)}
+    #start{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:22px;background:linear-gradient(180deg,rgba(12,29,36,.20),rgba(11,24,29,.72))}
+    .card{width:min(520px,100%);padding:clamp(24px,6vw,44px);border:1px solid rgba(255,255,255,.25);border-radius:26px;background:rgba(15,31,34,.78);backdrop-filter:blur(14px);box-shadow:0 25px 90px #17201f77}
+    .eyebrow{color:#ffc879;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    h1{margin:9px 0 8px;font-size:clamp(30px,7vw,48px);line-height:1;letter-spacing:-.04em}
+    .card p{margin:0 0 20px;color:#e4e5d9;line-height:1.55;font-size:14px}
+    .keys{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 22px}.keys span{border:1px solid #ffffff3a;border-radius:8px;padding:6px 9px;background:#ffffff12;font-size:11px;color:#fff}
+    #play{border:0;border-radius:13px;background:#f2a455;color:#2d261e;font-weight:900;font-size:15px;padding:14px 20px;width:100%;cursor:pointer}
+    #play:active{transform:translateY(1px)}
+    #error{display:none;position:fixed;inset:auto 12px 12px;z-index:5;padding:12px 15px;background:#551e20;color:white;border-radius:12px;font-size:13px}
+    @media (pointer:coarse),(max-width:700px){#controls{display:flex}.hint{display:none}.padbtn{width:54px;height:54px}.padbtn.go{width:64px;height:64px}}
+  </style>
+</head>
+<body>
+  <div id="hud" aria-hidden="true">
+    <div class="topline"><div class="brand"><strong>Cidade Brasil: Rio</strong><small>Protótipo independente • passeio livre</small></div><div class="speedbox"><b id="speed">0</b><small>KM/H</small></div></div>
+    <div class="bottomline"><div class="hint">WASD / setas para dirigir · Espaço para frear · R para voltar ao início</div>
+      <div id="controls">
+        <div class="cluster"><button class="padbtn" data-key="ArrowLeft" aria-label="Virar à esquerda">◀</button><button class="padbtn" data-key="ArrowRight" aria-label="Virar à direita">▶</button></div>
+        <div class="cluster"><button class="padbtn" data-key="ArrowDown" aria-label="Ré">▼</button><button class="padbtn go" data-key="ArrowUp" aria-label="Acelerar">ACELERA</button></div>
+      </div>
+    </div>
+  </div>
+  <section id="start" aria-label="Início do jogo"><div class="card"><div class="eyebrow">Um passeio pela orla</div><h1>Cidade Brasil:<br>Rio</h1><p>Uma pequena experiência 3D de direção, com calçadão, mar e montanhas inspirados na paisagem carioca. Explore no seu ritmo.</p><div class="keys"><span>W / ↑ acelera</span><span>S / ↓ ré</span><span>A D / ← → vira</span><span>Espaço freia</span></div><button id="play">COMEÇAR A DIRIGIR</button></div></section>
+  <div id="error" role="alert">Não foi possível carregar a cena 3D. Confira a conexão e atualize a página.</div>
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+    const errorBox=document.getElementById('error');
+    try{
+      const scene=new THREE.Scene(); scene.background=new THREE.Color(0x88c5d0); scene.fog=new THREE.Fog(0x88c5d0,85,255);
+      const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);
+      const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setSize(innerWidth,innerHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12; document.body.prepend(renderer.domElement);
+      scene.add(new THREE.HemisphereLight(0xd5f0ff,0x7b6048,2.0)); const sunLight=new THREE.DirectionalLight(0xffd39b,2.5);sunLight.position.set(-35,65,-25);scene.add(sunLight);
+      const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
+      const sand=mat(0xe9c48c), promenade=mat(0xd5c5a2), asphalt=mat(0x4d5554), white=mat(0xf6edda), sea=mat(0x258fa5,.55), green=mat(0x356c50), darkgreen=mat(0x245340), concrete=mat(0xd1bfa3), glass=mat(0x719a9b,.38);
+      function box(parent,x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.position.set(x,y,z);m.castShadow=false;m.receiveShadow=false;parent.add(m);return m}
+      // Broad simple bands: ocean, sandy beach, promenade and coastal avenue.
+      box(scene,0,-.42,-48,520,.7,75,sea); box(scene,0,-.22,-4,520,.4,13,sand); box(scene,0,-.08,7,520,.25,8,promenade); box(scene,0,-.12,20,520,.3,17,asphalt);
+      for(let x=-250;x<260;x+=22) box(scene,x,.04,20,.18,.03,1.4,white);
+      // Far shoreline foam and promenade palms, built from low-poly primitives.
+      for(let x=-250;x<260;x+=13){box(scene,x,-.06,-10,.20,.10,1.3,white);}
+      function palm(x,z,scale=1){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.20*scale,.35*scale,5.5*scale,6),mat(0x86613e));trunk.position.y=2.7*scale;trunk.rotation.z=-.08;g.add(trunk);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const leaf=new THREE.Mesh(new THREE.ConeGeometry(.36*scale,3.2*scale,5),mat(i%2?0x3e7952:0x4d895b));leaf.position.set(Math.cos(a)*1.22*scale,5.15*scale,Math.sin(a)*1.22*scale);leaf.rotation.z=-Math.cos(a)*.8;leaf.rotation.x=Math.sin(a)*.8;g.add(leaf)}}
+      for(let x=-210;x<220;x+=25)palm(x,9+(x%2),.75);
+      // Layered green hills and distinctive distant twin peaks.
+      function hill(x,z,sx,sy,sz,color){const h=new THREE.Mesh(new THREE.SphereGeometry(1,12,9),mat(color));h.position.set(x,sy*.45,z);h.scale.set(sx,sy,sz);scene.add(h)}
+      hill(-95, -92,48,25,29,0x416d55);hill(-48,-98,55,34,35,0x365f4b);hill(20,-107,45,27,32,0x4b7757);hill(78,-94,55,33,38,0x3c684d);hill(139,-104,44,24,31,0x4a7854);hill(30,-120,14,38,15,0x426d51);hill(55,-124,12,32,14,0x4b7655);
+      // Original compact coastal blocks with varied pastel facades and rooftop details.
+      const facades=[0xd39b76,0xe4c9a0,0xc9d0c4,0xd7a9a0,0x9fb9b6,0xe1d5bf].map(c=>mat(c));
+      for(let x=-230,i=0;x<245;x+=11,i++){
+        const depth=6+(i*7%8),height=10+(i*13%28),z=37+(i%3)*depth*.55;
+        const b=box(scene,x,height/2,z,7.5,height,depth,facades[i%facades.length]);
+        for(let yy=2.5;yy<height-1;yy+=3.5)for(let xx=-2.4;xx<=2.5;xx+=2.4){box(scene,x+xx,yy,z-depth/2-.015,1.05,1.35,.05,glass)}
+        box(scene,x,height+.17,z,7.7,.35,depth+.2,mat(0x9c907b));
+      }
+      // Small kiosk and bus-stop shelters along the promenade.
+      for(let x=-190;x<210;x+=48){box(scene,x,1.25,12,4.2,2.5,2.8,mat(0xd6a361));box(scene,x,2.65,12,4.6,.3,3.1,mat(0xf0d4a4));box(scene,x+1.3,1.5,10.55,1.1,1.3,.08,glass)}
+      // Drivable compact car, front points along local -Z.
+      const car=new THREE.Group();scene.add(car);car.position.set(0,.3,20);car.rotation.y=-Math.PI/2;
+      const shell=new THREE.Group();car.add(shell);
+      box(shell,0,.55,0,2.15,.72,4.1,mat(0xdb684b,.55));box(shell,0,1.05,-.25,1.72,.65,2.05,mat(0xe98a5c,.45));
+      const windshield=mat(0x9bc7c6,.25);box(shell,0,1.12,-1.31,1.5,.52,.08,windshield);box(shell,0,1.12,.78,1.5,.48,.08,windshield);
+      const wheels=[];for(const x of [-1.06,1.06])for(const z of [-1.28,1.28]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.25,10),mat(0x222a2b));w.rotation.z=Math.PI/2;w.position.set(x,.38,z);shell.add(w);wheels.push(w)}
+      for(const x of [-.68,.68]){box(shell,x,.68,-2.07,.34,.22,.09,mat(0xffe4a4));box(shell,x,.65,2.07,.32,.22,.08,mat(0x9e302e))}
+      // A few small stationary cars add scale without taxing the scene.
+      for(let i=0;i<9;i++){const x=-215+i*52; if(Math.abs(x)<24)continue;const parked=new THREE.Group();parked.position.set(x,.25,16.5);parked.rotation.y=-Math.PI/2;scene.add(parked);box(parked,0,.45,0,1.8,.55,3.2,mat([0x587d8c,0xc4b45e,0xe8e3d4][i%3]));box(parked,0,.82,-.1,1.42,.38,1.5,glass)}
+      // Warm sun disc in the sky.
+      const sun=new THREE.Mesh(new THREE.SphereGeometry(7,12,10),new THREE.MeshBasicMaterial({color:0xffd18e}));sun.position.set(70,72,-185);scene.add(sun);
+      const keys=new Set();let speed=0,started=false;const maxSpeed=24,accel=13,friction=5.4;
+      addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase());if(e.key.toLowerCase()==='r')reset()},{passive:false});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+      document.querySelectorAll('.padbtn').forEach(btn=>{const k=btn.dataset.key.toLowerCase();const down=e=>{e.preventDefault();keys.add(k);btn.classList.add('pressed');try{btn.setPointerCapture(e.pointerId)}catch(_){}};const up=e=>{e.preventDefault();keys.delete(k);btn.classList.remove('pressed')};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);btn.addEventListener('lostpointercapture',up)});
+      function reset(){car.position.set(0,.3,20);car.rotation.y=-Math.PI/2;speed=0}
+      document.getElementById('play').addEventListener('click',()=>{started=true;document.getElementById('start').style.display='none';renderer.domElement.focus()});
+      function update(dt){if(!started)return;const forward=keys.has('w')||keys.has('arrowup'),back=keys.has('s')||keys.has('arrowdown'),left=keys.has('a')||keys.has('arrowleft'),right=keys.has('d')||keys.has('arrowright'),brake=keys.has(' ');
+        if(forward)speed+=accel*dt;else if(back)speed-=accel*.8*dt;else speed-=Math.sign(speed)*Math.min(Math.abs(speed),friction*dt);if(brake)speed-=Math.sign(speed)*Math.min(Math.abs(speed),22*dt);speed=THREE.MathUtils.clamp(speed,-9,maxSpeed);
+        const steering=(left?1:0)-(right?1:0);if(Math.abs(speed)>.25)car.rotation.y+=steering*dt*(.55+Math.abs(speed)*.045)*Math.sign(speed);
+        car.position.x+=-Math.sin(car.rotation.y)*speed*dt;car.position.z+=-Math.cos(car.rotation.y)*speed*dt;
+        // Keep the drive in the scenic coastal neighborhood.
+        car.position.x=THREE.MathUtils.clamp(car.position.x,-245,245);car.position.z=THREE.MathUtils.clamp(car.position.z,12,52);
+        wheels.forEach(w=>w.rotation.x+=speed*dt*1.8);document.getElementById('speed').textContent=Math.round(Math.abs(speed)*3.6);
+      }
+      const target=new THREE.Vector3();let last=performance.now();function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;update(dt);
+        const behind=new THREE.Vector3(0,5.6,10.5).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y);const desired=car.position.clone().add(behind);camera.position.lerp(desired,.09);target.set(car.position.x,1.05,car.position.z);camera.lookAt(target);renderer.render(scene,camera)}requestAnimationFrame(frame);
+      addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight)});
+    }catch(err){console.error(err);errorBox.style.display='block'}
+  </script>
+</body>
+</html>
